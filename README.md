@@ -15,31 +15,43 @@ flowchart LR
     S --> F
     F --> G[Approval Queue<br/>Human Reviewer]
     G -->|Approve / Reject| F
-
+```
 
 ## Quick Start
 
 ### 1. Clone the repository
 ```bash
-git clone <your-repo-url>
-cd 
+git clone [https://github.com/UncBlaq/AiAutomation-InvoiceTriage.git](https://github.com/UncBlaq/AiAutomation-InvoiceTriage.git)
+cd AiAutomation-InvoiceTriage
+```
 
-## Copy the example environment file and fill in your credentials
-
+### 2. Configure environment variables
+Copy the example environment file and fill in your credentials:
+```bash
 cp .env.example .env
+```
 
-## Update .env with your local configuration
-
+Update `.env` with your local configuration:
+```env
 DATABASE_URL=postgresql+asyncpg://user:password@localhost:5432/dsel
 GEMINI_API_KEY=your_gemini_api_key
 GEMINI_MODEL=gemini-3.5-flash-lite
 JWT_SECRET_KEY=your_secret_key
+```
 
-## Install dependencies with uv
-
+### 3. Install dependencies with `uv`
+```bash
 uv venv
 uv add -r requirements.txt
+```
 
-Run fastapi backend - ./.venv/bin/uvicorn main:app --reload
+### 4. Run the FastAPI backend
+```bash
+./.venv/bin/uvicorn main:app --reload
+```
 
-Run mcp server - uv run mcp dev server.py
+### 5. Run the MCP server (in a separate terminal)
+```bash
+cd src/mcp_server
+uv run mcp dev server.py
+```
