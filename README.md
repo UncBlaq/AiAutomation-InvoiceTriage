@@ -52,6 +52,5 @@ uv add -r requirements.txt
 
 ### 5. Run the MCP server (in a separate terminal)
 ```bash
-cd src/mcp_server
 uv run mcp dev server.py
 ```
