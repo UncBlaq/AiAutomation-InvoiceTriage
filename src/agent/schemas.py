@@ -1,3 +1,4 @@
+import re
 from datetime import date
 from decimal import Decimal
 from typing import Optional
@@ -18,7 +19,7 @@ class ExtractedLineItem(BaseModel):
     )
     quantity: Decimal = Field(
         ...,
-        description="Quantity billed (must be greater than 0).",
+        description="Numeric quantity billed only, without units (e.g., 40 instead of '40m'). Must be greater than 0.",
     )
     unit_price: Decimal = Field(
         ...,
@@ -28,6 +29,15 @@ class ExtractedLineItem(BaseModel):
         ...,
         description="Total amount for this line item as printed on the invoice.",
     )
+
+    @field_validator("quantity", mode="before")
+    @classmethod
+    def strip_units_from_quantity(cls, v):
+        if isinstance(v, str):
+            match = re.search(r"-?\d+(?:\.\d+)?", v.replace(",", ""))
+            if match:
+                return Decimal(match.group(0))
+        return v
 
     @field_validator("quantity")
     @classmethod

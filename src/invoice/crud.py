@@ -7,7 +7,7 @@ from src.invoice.models import Invoice
 from src.invoice.schemas import InvoiceCreate, InvoiceStatus, InvoiceUpdate
 from src.project.models import Project
 
-
+# Update to fetch if a project id exists before creating an invoice. If not, raise a ProjectNotFoundError. 
 class ProjectNotFoundError(ValueError):
     pass
 

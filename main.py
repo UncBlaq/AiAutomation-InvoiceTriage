@@ -13,7 +13,7 @@ from src.project.routers import project_router
 from dotenv import load_dotenv
 
 
-load_dotenv(override=True)  # Load environment variables from .env file
+load_dotenv(override=True)  
 
 # Fix sentry in later 
 

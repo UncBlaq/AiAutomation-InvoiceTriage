@@ -5,8 +5,10 @@ import time
 from pathlib import Path
 from typing import Any
 import httpx
+from dotenv import load_dotenv
 
-BASE_URL = os.getenv("API_BASE_URL")
+load_dotenv(override=True)
+API_BASE_URL = os.getenv("API_BASE_URL")
 EMAIL = os.getenv("EVAL_EMAIL", "reviewer@dsel.ca")
 PASSWORD = os.getenv("EVAL_PASSWORD", "password")
 TOKEN = os.getenv("EVAL_TOKEN", "")
@@ -16,7 +18,7 @@ CASES_PATH = Path(__file__).parent / "test_cases.json"
 def get_auth_headers(client: httpx.Client) -> dict[str, str]:
     if TOKEN:
         return {"Authorization": f"Bearer {TOKEN}"}
-    res = client.post(f"{BASE_URL}/auth/login", json={"email": EMAIL, "password": PASSWORD})
+    res = client.post(f"{API_BASE_URL}/auth/login", json={"email": EMAIL, "password": PASSWORD})
     res.raise_for_status()
     access_token = res.json()["access_token"]
     return {"Authorization": f"Bearer {access_token}"}
@@ -64,7 +66,7 @@ def main() -> None:
             start = time.perf_counter()
             payload = {"project": case["project"], "raw_text": case["raw_text"]}
             try:
-                res = client.post(f"{BASE_URL}/invoices/triage", json=payload, headers=headers)
+                res = client.post(f"{API_BASE_URL}/invoices/triage", json=payload, headers=headers)
                 latency_ms = int((time.perf_counter() - start) * 1000)
                 try:
                     body = res.json()
